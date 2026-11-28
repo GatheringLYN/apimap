@@ -45,7 +45,7 @@ function haversine(a, b) {
 
 $("go").onclick = async () => {
   const a = sel.from, b = sel.to, out = $("result");
-  out.innerHTML = "계산 중...";
+  out.innerHTML = '<div class="loading">계산 중...</div>';
   let km, note, line;
   try {
     const r = await fetch(`https://router.project-osrm.org/route/v1/driving/${a.lon},${a.lat};${b.lon},${b.lat}?overview=full&geometries=geojson`);
@@ -57,8 +57,8 @@ $("go").onclick = async () => {
     km = haversine({lat:+a.lat, lon:+a.lon}, {lat:+b.lat, lon:+b.lon}); note = "직선거리 (경로 조회 실패)";
   }
   const url = `https://www.openstreetmap.org/directions?engine=fossgis_osrm_car&route=${a.lat}%2C${a.lon}%3B${b.lat}%2C${b.lon}`;
-  out.innerHTML = `<div class="hint">총거리 (${note})</div><div id="dist">${km.toFixed(1)} km</div>
-    <a href="${url}" target="_blank" rel="noopener">지도에서 보기</a>`;
+  out.innerHTML = `<div class="stat"><div class="label">총거리 (${note})</div><div id="dist">${km.toFixed(1)} <small>km</small></div>
+    <a class="maplink" href="${url}" target="_blank" rel="noopener">지도에서 보기</a></div>`;
   drawMap(a, b, line);
 };
 
@@ -74,10 +74,12 @@ function drawMap(a, b, line) {
   }
   if (layer) layer.remove();
   const pa = [+a.lat, +a.lon], pb = [+b.lat, +b.lon];
+  const pin = cls => L.divIcon({className: "", html: `<div class="pin ${cls}"></div>`, iconSize: [18, 18], iconAnchor: [9, 9]});
   layer = L.featureGroup([
-    L.marker(pa).bindTooltip("출발"), L.marker(pb).bindTooltip("도착"),
-    L.polyline(line || [pa, pb], {color: "#2563eb", weight: 5, dashArray: line ? null : "8"})
+    L.marker(pa, {icon: pin("start")}).bindTooltip("출발"), L.marker(pb, {icon: pin("end")}).bindTooltip("도착"),
+    L.polyline(line || [pa, pb], {color: "#4f46e5", weight: 5, dashArray: line ? null : "8"})
   ]).addTo(map);
   map.invalidateSize();
-  map.fitBounds(layer.getBounds(), {padding: [20, 20]});
+  map.fitBounds(layer.getBounds(), {padding: [24, 24]});
+  setTimeout(() => { map.invalidateSize(); map.fitBounds(layer.getBounds(), {padding: [24, 24]}); }, 150);
 }

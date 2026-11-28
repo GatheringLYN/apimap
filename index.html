@@ -9,18 +9,25 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div class="card">
-  <h1>📏 거리 측정</h1>
-  <label for="from">출발지</label>
-  <div class="field"><input id="from" autocomplete="off" placeholder="예: 서울역"><ul id="from-list"></ul></div>
-  <div class="hint">입력 후 목록에서 실제 장소를 선택하세요.</div>
-  <label for="to">도착지</label>
-  <div class="field"><input id="to" autocomplete="off" placeholder="예: 부산역"><ul id="to-list"></ul></div>
+<header class="hero">
+  <div class="hero-icon">📏</div>
+  <h1>거리 측정</h1>
+  <p>출발지와 도착지를 검색해 도로 거리를 확인하세요</p>
+</header>
+<main class="card">
+  <div class="route">
+    <div class="timeline"><span class="dot start"></span><span class="line"></span><span class="dot end"></span></div>
+    <div class="inputs">
+      <div class="field"><input id="from" autocomplete="off" placeholder="출발지 (예: 서울역)" aria-label="출발지"><ul id="from-list"></ul></div>
+      <div class="field"><input id="to" autocomplete="off" placeholder="도착지 (예: 부산역)" aria-label="도착지"><ul id="to-list"></ul></div>
+    </div>
+  </div>
   <div class="hint">입력 후 목록에서 실제 장소를 선택하세요.</div>
   <button id="go" disabled>거리 계산</button>
   <div id="result"></div>
   <div id="map"></div>
-</div>
+</main>
+<footer>지도 데이터 © OpenStreetMap contributors</footer>
 <script src="app.js"></script>
 </body>
 </html>
